@@ -1,0 +1,23 @@
+[
+  { "id": "w1-expo", "date": "2026-09-12", "type": "expo", "title": "大型展會 Side Event 游擊戰", "time": "", "desc": "配合台北區塊鏈週（TBW）等大展，辦理 Student × Industry Mixer。" },
+  { "id": "w2-recruit", "date": "2026-09-16", "type": "onboarding", "title": "Talent Sourcing 實戰招募會", "time": "", "desc": "社團博覽會擺攤 / 定向招募跨領域戰力。" },
+  { "id": "w3-sprint", "date": "2026-09-21", "type": "sprint", "title": "Tech/Biz Sprint 1 · 技術與商業衝刺訓練一", "time": "19:00", "desc": "衝刺營啟動，建立技術與商業共同語言。" },
+  { "id": "w3-onb", "date": "2026-09-24", "type": "onboarding", "title": "Onboarding & Hacker 交流會", "time": "19:00", "desc": "新血正式報到，破冰與社群文化對齊。" },
+  { "id": "w4-poc", "date": "2026-09-30", "type": "poc", "title": "PoC 實戰專案啟動（Sprint 1）", "time": "21:00", "desc": "線上｜跨領域組隊，確認 MVP 題目與痛點。" },
+  { "id": "w4-partner", "date": "2026-10-03", "type": "onboarding", "title": "社群合夥人共識小聚", "time": "", "desc": "與合作社群 / 夥伴對齊本學期目標與資源。" },
+  { "id": "w5-sprint", "date": "2026-10-05", "type": "sprint", "title": "Tech/Biz Sprint 2", "time": "19:00", "desc": "技術底層實作 × 商業模式畫布（Business Model Canvas）。" },
+  { "id": "w6-poc", "date": "2026-10-14", "type": "poc", "title": "PoC 實戰專案（Sprint 2）", "time": "21:00", "desc": "線上｜快速迭代，收斂核心功能範圍。" },
+  { "id": "w6-fireside", "date": "2026-10-17", "type": "closed", "title": "Invite-Only Fireside Chat 產業人閉門爐邊會", "time": "", "desc": "僅限核心幹部與受邀者參與，深度 Q&A。" },
+  { "id": "w7-8-async", "date": "2026-10-19", "end": "2026-11-01", "type": "async", "title": "彈性避險 & 遠端非同步開發（W7–8）", "time": "", "desc": "遠端維持進度更新，週末不強制實體聚會，準備 Sprint 3。" },
+  { "id": "w9-sprint", "date": "2026-11-02", "type": "sprint", "title": "Tech/Biz Sprint 3", "time": "19:00", "desc": "進入產業對接前的實作衝刺。" },
+  { "id": "w9-reverse", "date": "2026-11-07", "type": "closed", "title": "跨校企業工作坊 / 企業參訪（Reverse Pitch）", "time": "", "desc": "NTPUFC × 外校社群 聯合舉辦，企業逆向出題。" },
+  { "id": "w10-poc", "date": "2026-11-11", "type": "poc", "title": "PoC 實戰小組（Sprint 3）", "time": "21:00", "desc": "線上｜專案 MVP 雛形開發與 UI/UX 調整。" },
+  { "id": "w11-sprint", "date": "2026-11-16", "type": "sprint", "title": "Tech/Biz Sprint 4", "time": "19:00", "desc": "打磨技術深度與 pitch 敘事。" },
+  { "id": "w12-poc", "date": "2026-11-25", "type": "poc", "title": "PoC 實戰小組（Sprint 4）", "time": "21:00", "desc": "線上｜整合功能、準備內部 Pitch。" },
+  { "id": "w12-hack", "date": "2026-11-27", "end": "2026-11-28", "type": "closed", "title": "企業逆向出題黑客松", "time": "", "desc": "針對企業痛點進行內部 Pitch 演練（兩日）。" },
+  { "id": "w13-sprint", "date": "2026-11-30", "type": "sprint", "title": "Tech/Biz Sprint 5", "time": "19:00", "desc": "Demo Day 前最後一次衝刺營。" },
+  { "id": "w14-poc", "date": "2026-12-09", "type": "poc", "title": "PoC 實戰小組（Sprint 5）", "time": "21:00", "desc": "線上｜MVP 最終迭代 & 白皮書起草，成果數據化、文件化。" },
+  { "id": "w14-demo", "date": "2026-12-12", "type": "demoday", "title": "Demo Day & 跨校資本對接會", "time": "14:00", "desc": "邀請 VC、大廠主管來檢視期末 MVP。" },
+  { "id": "w15-retro", "date": "2026-12-14", "end": "2026-12-18", "type": "async", "title": "Retro & 白皮書定稿（緩衝週）", "time": "", "desc": "復盤本學期、白皮書與成果數據定稿。" },
+  { "id": "w16-kt", "date": "2026-12-21", "type": "onboarding", "title": "學期收尾 & 幹部交接 KT", "time": "", "desc": "知識移轉、下學期方向與 pipeline 交接。" }
+]

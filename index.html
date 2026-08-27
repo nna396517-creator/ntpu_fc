@@ -1,0 +1,749 @@
+<title>NTPUFC 學期衝刺行事曆</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+
+<style>
+  :root{
+    --bg:#f4f6f9; --surface:#ffffff; --surface-2:#eef1f6; --surface-3:#e5e9f0;
+    --border:#dbe0ea; --border-strong:#c3cad8;
+    --ink:#1a1d26; --ink-2:#59616f; --ink-3:#8b93a1;
+    --accent:#2f5fe0; --accent-ink:#ffffff;
+    --weekend:#eceff4; --outside:#f7f8fb;
+    --shadow:0 1px 2px rgba(20,28,46,.06),0 8px 24px -12px rgba(20,28,46,.18);
+    --t-sprint:#2f5fe0; --t-poc:#0e8f83; --t-onboarding:#7a3ff2; --t-expo:#d6248b;
+    --t-closed:#4b5563; --t-demoday:#c1440e; --t-async:#6b7688;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --bg:#0e1116; --surface:#161a21; --surface-2:#1d222b; --surface-3:#252c37;
+      --border:#2a313d; --border-strong:#3a4350;
+      --ink:#e9ebef; --ink-2:#9aa3b2; --ink-3:#6b7482;
+      --accent:#6f9bff; --accent-ink:#0e1116;
+      --weekend:#12171f; --outside:#12151b;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 30px -16px rgba(0,0,0,.6);
+      --t-sprint:#6f9bff; --t-poc:#3ec7b8; --t-onboarding:#b18bff; --t-expo:#ff6bb8;
+      --t-closed:#9aa3b2; --t-demoday:#ff8a5c; --t-async:#8892a3;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0e1116; --surface:#161a21; --surface-2:#1d222b; --surface-3:#252c37;
+    --border:#2a313d; --border-strong:#3a4350;
+    --ink:#e9ebef; --ink-2:#9aa3b2; --ink-3:#6b7482;
+    --accent:#6f9bff; --accent-ink:#0e1116;
+    --weekend:#12171f; --outside:#12151b;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 30px -16px rgba(0,0,0,.6);
+    --t-sprint:#6f9bff; --t-poc:#3ec7b8; --t-onboarding:#b18bff; --t-expo:#ff6bb8;
+    --t-closed:#9aa3b2; --t-demoday:#ff8a5c; --t-async:#8892a3;
+  }
+
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"IBM Plex Sans","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+    font-size:15px; line-height:1.5; -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:"Bricolage Grotesque","Noto Sans TC","PingFang TC",system-ui,sans-serif;font-weight:600;text-wrap:balance;margin:0}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums}
+  button{font:inherit;color:inherit}
+  a{color:var(--accent)}
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 20px 64px}
+
+  header{display:flex;flex-direction:column;gap:18px;margin-bottom:22px}
+  .brandrow{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+  .kicker{font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
+  h1{font-size:clamp(1.5rem,1rem + 2.4vw,2.15rem);letter-spacing:-.01em;margin-top:4px}
+  .sub{color:var(--ink-2);font-size:.92rem;margin-top:6px}
+  .sub .mono{color:var(--ink)}
+  .stat{display:flex;flex-direction:column;gap:2px;align-items:flex-end;text-align:right;padding:10px 14px;border:1px solid var(--border);border-radius:12px;background:var(--surface);box-shadow:var(--shadow)}
+  .stat b{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:1.35rem}
+  .stat span{font-size:.72rem;color:var(--ink-3);font-family:"IBM Plex Mono",monospace;letter-spacing:.04em}
+
+  .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .seg{display:inline-flex;border:1px solid var(--border-strong);border-radius:10px;overflow:hidden;background:var(--surface)}
+  .seg button{padding:7px 13px;border:0;background:transparent;cursor:pointer;font-size:.86rem;font-weight:500;color:var(--ink-2)}
+  .seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+  .navgroup{display:inline-flex;align-items:center;gap:4px}
+  .btn{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid var(--border-strong);border-radius:10px;background:var(--surface);cursor:pointer;font-size:.86rem;font-weight:500;color:var(--ink);transition:background .12s,border-color .12s}
+  .btn:hover{background:var(--surface-2)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .btn.primary:hover{filter:brightness(1.06)}
+  .btn:disabled{opacity:.4;cursor:not-allowed}
+  .btn.icon{padding:7px 10px}
+  .monthlabel{min-width:150px;text-align:center;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:600;font-size:1rem}
+  .spacer{flex:1 1 auto}
+
+  .scroll-x{overflow-x:auto;border:1px solid var(--border);border-radius:14px;background:var(--surface);box-shadow:var(--shadow)}
+  .cal{min-width:760px}
+  .cal-head,.cal-row{display:grid;grid-template-columns:46px repeat(7,1fr)}
+  .cal-head{border-bottom:1px solid var(--border);background:var(--surface-2)}
+  .cal-head div{padding:9px 8px;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);text-align:left}
+  .cal-head .wk{color:var(--ink-3)}
+  .cal-head .sat,.cal-head .sun{color:var(--t-expo)}
+  .cal-row{border-bottom:1px solid var(--border)}
+  .cal-row:last-child{border-bottom:0}
+  .wknum{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;background:var(--surface-2);border-right:1px solid var(--border)}
+  .wknum b{font-family:"IBM Plex Mono",monospace;font-size:.82rem;color:var(--ink)}
+  .wknum.off b{color:var(--ink-3)}
+
+  .cell{position:relative;min-height:94px;padding:6px 6px 8px;border-right:1px solid var(--border);display:flex;flex-direction:column;gap:3px;cursor:pointer}
+  .cell:nth-child(8),.cell:last-child{border-right:0}
+  .cell.wknd{background:var(--weekend)}
+  .cell.out{background:var(--outside)}
+  .cell.out .daynum{color:var(--ink-3)}
+  .cell.today .daynum{background:var(--accent);color:var(--accent-ink);font-weight:600}
+  .cell.drop{outline:2px dashed var(--accent);outline-offset:-3px;background:color-mix(in srgb,var(--accent) 10%,transparent)}
+  .daynum{font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--ink-2);align-self:flex-start;padding:1px 4px;border-radius:6px}
+  .cell:hover .daynum{color:var(--ink)}
+  .addhint{position:absolute;top:6px;right:7px;font-size:.9rem;line-height:1;color:var(--ink-3);opacity:0;transition:opacity .12s}
+  .cell:hover .addhint{opacity:1}
+
+  .chip{--c:var(--ink-2);display:flex;align-items:baseline;gap:5px;padding:3px 6px 4px;border-radius:7px;background:color-mix(in srgb,var(--c) 13%,var(--surface));border-left:3px solid var(--c);font-size:.74rem;line-height:1.25;cursor:grab}
+  .chip:active{cursor:grabbing}
+  .chip.dragging{opacity:.4}
+  .chip time{font-family:"IBM Plex Mono",monospace;font-size:.66rem;color:var(--c);font-weight:600;flex:none}
+  .chip span{color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .chip .cont{color:var(--c);letter-spacing:.18em}
+  .chip.seg-start{border-radius:7px 2px 2px 7px;margin-right:-6px}
+  .chip.seg-mid{border-radius:0;margin-left:-6px;margin-right:-6px}
+  .chip.seg-end{border-radius:2px 7px 7px 2px;margin-left:-6px}
+  .chip:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+
+  .weeks{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+  .wcard{border:1px solid var(--border);border-radius:14px;background:var(--surface);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
+  .wcard.dim{opacity:.6}
+  .wcard-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:12px 14px;background:var(--surface-2);border-bottom:1px solid var(--border)}
+  .wcard-h b{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:1rem}
+  .wcard-h .rng{font-family:"IBM Plex Mono",monospace;font-size:.72rem;color:var(--ink-3)}
+  .wcard-h .now{font-family:"IBM Plex Mono",monospace;font-size:.62rem;background:var(--accent);color:var(--accent-ink);padding:2px 6px;border-radius:20px}
+  .wcard ul{list-style:none;margin:0;padding:8px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .wcard li{--c:var(--ink-2);padding:8px 10px;border-radius:9px;background:var(--surface-2);border-left:3px solid var(--c);cursor:pointer}
+  .wcard li:hover{background:var(--surface-3)}
+  .wcard li .lt{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+  .wcard li .lt b{font-size:.84rem;font-weight:600}
+  .wcard li .lt em{font-style:normal;font-family:"IBM Plex Mono",monospace;font-size:.68rem;color:var(--ink-3);flex:none}
+  .wcard li p{margin:3px 0 0;font-size:.75rem;color:var(--ink-2)}
+  .wcard li .tag{font-family:"IBM Plex Mono",monospace;font-size:.6rem;letter-spacing:.04em;color:var(--c);text-transform:uppercase}
+  .wcard li .multi{font-family:"IBM Plex Mono",monospace;font-size:.6rem;color:var(--c);border:1px solid var(--c);border-radius:20px;padding:0 5px;margin-left:6px}
+  .wcard .empty{color:var(--ink-3);font-size:.8rem;padding:10px;text-align:center}
+  .wcard-add{margin:0 8px 8px;padding:6px;border:1px dashed var(--border-strong);border-radius:9px;background:transparent;color:var(--ink-3);cursor:pointer;font-size:.78rem}
+  .wcard-add:hover{color:var(--ink);border-color:var(--accent)}
+
+  .foot{margin-top:22px;display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+  .panel{border:1px solid var(--border);border-radius:14px;background:var(--surface);box-shadow:var(--shadow);padding:14px 16px}
+  .panel h3{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin-bottom:10px}
+  .legend{display:flex;flex-direction:column;gap:8px}
+  .legend .row{display:flex;align-items:flex-start;gap:9px;font-size:.82rem}
+  .legend .sw{width:11px;height:11px;border-radius:4px;margin-top:4px;flex:none;background:var(--c)}
+  .legend .row small{display:block;color:var(--ink-3);font-size:.72rem}
+  .legend .row .n{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:.72rem;color:var(--ink-3)}
+  .map{font-size:.8rem;color:var(--ink-2);display:flex;flex-direction:column;gap:7px}
+  .map div{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+  .map s{color:var(--ink-3);text-decoration-color:var(--t-expo)}
+  .map .arrow{color:var(--ink-3)}
+  .map b{color:var(--ink);font-weight:600}
+  .io{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .io .btn{font-size:.8rem;padding:6px 10px}
+  .disclaim{margin-top:14px;font-size:.72rem;color:var(--ink-3);line-height:1.6}
+  .disclaim code{font-family:"IBM Plex Mono",monospace;background:var(--surface-2);padding:1px 4px;border-radius:4px;color:var(--ink-2)}
+  .syncbadge{display:inline-flex;align-items:center;gap:6px;font-size:.74rem;font-weight:600;padding:4px 11px;border-radius:20px;border:1px solid var(--border-strong)}
+  .syncbadge.ok{color:var(--t-poc);background:color-mix(in srgb,var(--t-poc) 12%,transparent);border-color:color-mix(in srgb,var(--t-poc) 40%,transparent)}
+  .syncbadge.dirty{color:var(--t-demoday);background:color-mix(in srgb,var(--t-demoday) 12%,transparent);border-color:color-mix(in srgb,var(--t-demoday) 40%,transparent)}
+  .pubhelp{margin:0;font-size:.82rem;color:var(--ink-2);font-weight:400;text-transform:none;letter-spacing:0;line-height:1.6}
+  .pubsteps{margin:0;padding-left:20px;font-size:.82rem;color:var(--ink-2);line-height:1.8;font-weight:400;text-transform:none;letter-spacing:0}
+  .pubsteps code{font-family:"IBM Plex Mono",monospace;font-size:.9em;background:var(--surface-2);padding:1px 5px;border-radius:4px}
+
+  dialog{border:1px solid var(--border-strong);border-radius:16px;padding:0;background:var(--surface);color:var(--ink);max-width:440px;width:calc(100vw - 32px);box-shadow:0 24px 60px -12px rgba(0,0,0,.4)}
+  dialog::backdrop{background:rgba(12,16,24,.5)}
+  .dlg-h{padding:16px 18px 12px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+  .dlg-h h2{font-size:1.05rem}
+  .dlg-h button{background:transparent;border:0;font-size:1.3rem;line-height:1;color:var(--ink-3);cursor:pointer}
+  form{padding:16px 18px 18px;display:flex;flex-direction:column;gap:12px}
+  label{display:flex;flex-direction:column;gap:5px;font-size:.75rem;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:var(--ink-2)}
+  .frow{display:flex;gap:10px}
+  .frow label{flex:1}
+  input,select,textarea{font:inherit;padding:8px 10px;border:1px solid var(--border-strong);border-radius:9px;background:var(--bg);color:var(--ink)}
+  textarea{resize:vertical;min-height:58px;text-transform:none;font-weight:400}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:0;border-color:var(--accent)}
+  .hint{font-weight:400;text-transform:none;color:var(--ink-3);font-size:.7rem;letter-spacing:0}
+  .dlg-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+  .dlg-actions .btn{flex:1 1 40%;justify-content:center}
+  .btn.danger{border-color:#d1495b;color:#d1495b;background:transparent}
+  .btn.danger:hover{background:color-mix(in srgb,#d1495b 12%,transparent)}
+  #ioText{width:100%;min-height:180px;font-family:"IBM Plex Mono",monospace;font-size:.72rem}
+
+  @media (max-width:720px){.foot{grid-template-columns:1fr}.stat{align-items:flex-start;text-align:left}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+  @media print{
+    .toolbar,.io,.wcard-add,.addhint,.disclaim,.theme-btn{display:none!important}
+    body{background:#fff}
+    .scroll-x,.panel,.wcard{box-shadow:none}
+    .cell{min-height:96px}
+    .weeks{grid-template-columns:repeat(2,1fr)}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="brandrow">
+      <div>
+        <div class="kicker">NTPUFC · 2026 Fall Cohort</div>
+        <h1>學期衝刺行事曆</h1>
+        <div class="sub">
+          16 週 Sprint 制 · 開學 <span class="mono">9/7 (一)</span> → 期末 <span class="mono">Demo Day 12/12 (六)</span><br>
+          社課（Tech/Biz Sprint）固定週一 · PoC 實戰專案為線上 · 活動可設跨日區間、可複製
+        </div>
+        <div id="syncBadge" class="syncbadge ok" style="margin-top:12px">● 載入中…</div>
+      </div>
+      <div class="stat"><b id="statWeek">—</b><span id="statSub">距開學倒數</span></div>
+    </div>
+
+    <div class="toolbar">
+      <div class="seg" role="group" aria-label="檢視切換">
+        <button id="vMonth" aria-pressed="true">月曆</button>
+        <button id="vWeeks" aria-pressed="false">週次清單</button>
+      </div>
+      <div class="navgroup" id="monthNav">
+        <button class="btn icon" id="prevM" aria-label="上個月">‹</button>
+        <span class="monthlabel mono" id="monthLabel">—</span>
+        <button class="btn icon" id="nextM" aria-label="下個月">›</button>
+        <button class="btn" id="todayBtn">今天</button>
+      </div>
+      <div class="spacer"></div>
+      <button class="btn primary" id="addBtn">＋ 新增活動</button>
+      <button class="btn" id="printBtn">列印 / PDF</button>
+      <button class="btn theme-btn" id="themeBtn" aria-label="切換深淺色">◐</button>
+    </div>
+  </header>
+
+  <main id="view"></main>
+
+  <div class="foot">
+    <div class="panel">
+      <h3>活動類型</h3>
+      <div class="legend" id="legend"></div>
+      <div class="io">
+        <button class="btn primary" id="pubBtn">📤 發布 / 更新線上版本</button>
+        <button class="btn" id="revertBtn">↻ 回到線上版本</button>
+        <button class="btn" id="resetBtn">還原初始行程</button>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>詞彙降維打擊 · 對外說法對照</h3>
+      <div class="map">
+        <div><s>社課</s><span class="arrow">→</span><b>Tech/Biz Sprint</b>（技術與商業衝刺營）</div>
+        <div><s>讀書會</s><span class="arrow">→</span><b>PoC 實戰小組</b>（Proof of Concept）</div>
+        <div><s>期末成發</s><span class="arrow">→</span><b>Demo Day &amp; 跨校資本對接會</b></div>
+        <div><s>社團大會 / 迎新</s><span class="arrow">→</span><b>Onboarding &amp; Hacker 交流會</b></div>
+      </div>
+      <p class="disclaim">
+        你在這裡拖曳／新增的調整，只存在<strong>自己的瀏覽器</strong>。要讓所有人看到最新版：
+        改完 → 按「發布 / 更新線上版本」→ 下載 <code>schedule.json</code> → 上傳到 GitHub 取代舊檔 →
+        1–2 分鐘後大家重新整理就是最新版。
+      </p>
+    </div>
+  </div>
+</div>
+
+<dialog id="editor">
+  <div class="dlg-h">
+    <h2 id="edTitle">新增活動</h2>
+    <button type="button" id="edX" aria-label="關閉">×</button>
+  </div>
+  <form id="ef">
+    <label>標題
+      <input id="fTitle" required maxlength="80" placeholder="例：Tech/Biz Sprint 3">
+    </label>
+    <div class="frow">
+      <label>開始日期
+        <input id="fDate" type="date" required min="2026-08-01" max="2027-02-28">
+      </label>
+      <label>結束日期 <span class="hint">跨日活動才填</span>
+        <input id="fEnd" type="date" min="2026-08-01" max="2027-02-28">
+      </label>
+    </div>
+    <div class="frow">
+      <label>時間 <span class="hint">選填</span>
+        <input id="fTime" placeholder="19:00" maxlength="11">
+      </label>
+      <label>類型
+        <select id="fType"></select>
+      </label>
+    </div>
+    <label>備註 / 說明 <span class="hint">選填</span>
+      <textarea id="fDesc" maxlength="240" placeholder="痛點、共同舉辦單位、對象限制…"></textarea>
+    </label>
+    <div class="dlg-actions">
+      <button type="submit" class="btn primary">儲存</button>
+      <button type="button" class="btn" id="edDup" hidden>複製一份</button>
+      <button type="button" class="btn danger" id="edDel" hidden>刪除</button>
+      <button type="button" class="btn" id="edCancel">取消</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="pubDlg">
+  <div class="dlg-h">
+    <h2>發布 / 更新線上版本</h2>
+    <button type="button" id="pubX" aria-label="關閉">×</button>
+  </div>
+  <form id="pubForm">
+    <p class="pubhelp">下面是目前行程的資料。把它變成大家看到的版本：</p>
+    <ol class="pubsteps">
+      <li>按 <strong>下載 schedule.json</strong></li>
+      <li>到 GitHub repo → 點開舊的 <code>schedule.json</code> → 鉛筆編輯 → 全選貼上新內容 → 提交</li>
+      <li>1–2 分鐘後，大家重新整理就會看到最新版</li>
+    </ol>
+    <label>schedule.json 內容
+      <textarea id="pubText" spellcheck="false"></textarea>
+    </label>
+    <div class="dlg-actions">
+      <button type="button" class="btn primary" id="pubDl">⬇ 下載 schedule.json</button>
+      <button type="button" class="btn" id="pubCopy">複製</button>
+      <button type="button" class="btn" id="pubApply">套用貼上的文字</button>
+      <button type="button" class="btn" id="pubCancel">關閉</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+(function(){
+  "use strict";
+  var DAY=86400000;
+  var TERM_START=new Date(2026,8,7,12);
+  var STORE="ntpufc-cal-v3", THEME="ntpufc-cal-theme";
+  var DATA_URL="schedule.json";
+
+  var TYPES={
+    sprint:{label:"Tech/Biz Sprint",zh:"技術與商業衝刺營 · 社課（週一）",v:"--t-sprint"},
+    poc:{label:"PoC 實戰專案",zh:"Proof of Concept · 線上實戰小組",v:"--t-poc"},
+    onboarding:{label:"Onboarding & Hacker 交流會",zh:"社團大會 / 迎新 / 招募 / 夥伴共識",v:"--t-onboarding"},
+    expo:{label:"展會 Side Event 游擊戰",zh:"Student × Industry Mixer",v:"--t-expo"},
+    closed:{label:"產業閉門 & 逆向出題",zh:"Fireside Chat / Reverse Pitch / 黑客松",v:"--t-closed"},
+    demoday:{label:"Demo Day & 資本對接",zh:"VC、大廠主管檢視期末 MVP",v:"--t-demoday"},
+    async:{label:"彈性避險 & 遠端非同步",zh:"遠端維持進度更新",v:"--t-async"}
+  };
+
+  function d2(n){return String(n).padStart(2,"0");}
+  function keyOf(dt){return dt.getFullYear()+"-"+d2(dt.getMonth()+1)+"-"+d2(dt.getDate());}
+  function parseKey(k){var p=k.split("-");return new Date(+p[0],+p[1]-1,+p[2],12);}
+  function addDays(dt,n){return new Date(dt.getTime()+n*DAY);}
+  function endOf(e){return e.end&&e.end>e.date?e.end:e.date;}
+  function daySpan(e){return Math.round((parseKey(endOf(e))-parseKey(e.date))/DAY)+1;}
+  function sprintWeek(k){
+    var diff=Math.round((parseKey(k)-TERM_START)/DAY);
+    if(diff<0||diff>111) return null;
+    return Math.floor(diff/7)+1;
+  }
+  function weekRange(w){var mon=addDays(TERM_START,(w-1)*7);return [mon,addDays(mon,6)];}
+  var MD=["1月","2月","3月","4月","5月","6月","7月","8月","9月","10月","11月","12月"];
+  function fmtMD(dt){return (dt.getMonth()+1)+"/"+dt.getDate();}
+  var WD="日一二三四五六";
+
+  var DEFAULTS=[
+    {id:"w1-expo",date:"2026-09-12",type:"expo",title:"大型展會 Side Event 游擊戰",time:"",desc:"配合台北區塊鏈週（TBW）等大展，辦理 Student × Industry Mixer。"},
+    {id:"w2-recruit",date:"2026-09-16",type:"onboarding",title:"Talent Sourcing 實戰招募會",time:"",desc:"社團博覽會擺攤 / 定向招募跨領域戰力。"},
+    {id:"w3-sprint",date:"2026-09-21",type:"sprint",title:"Tech/Biz Sprint 1 · 技術與商業衝刺訓練一",time:"19:00",desc:"衝刺營啟動，建立技術與商業共同語言。"},
+    {id:"w3-onb",date:"2026-09-24",type:"onboarding",title:"Onboarding & Hacker 交流會",time:"19:00",desc:"新血正式報到，破冰與社群文化對齊。"},
+    {id:"w4-poc",date:"2026-09-30",type:"poc",title:"PoC 實戰專案啟動（Sprint 1）",time:"21:00",desc:"線上｜跨領域組隊，確認 MVP 題目與痛點。"},
+    {id:"w4-partner",date:"2026-10-03",type:"onboarding",title:"社群合夥人共識小聚",time:"",desc:"與合作社群 / 夥伴對齊本學期目標與資源。"},
+    {id:"w5-sprint",date:"2026-10-05",type:"sprint",title:"Tech/Biz Sprint 2",time:"19:00",desc:"技術底層實作 × 商業模式畫布（Business Model Canvas）。"},
+    {id:"w6-poc",date:"2026-10-14",type:"poc",title:"PoC 實戰專案（Sprint 2）",time:"21:00",desc:"線上｜快速迭代，收斂核心功能範圍。"},
+    {id:"w6-fireside",date:"2026-10-17",type:"closed",title:"Invite-Only Fireside Chat 產業人閉門爐邊會",time:"",desc:"僅限核心幹部與受邀者參與，深度 Q&A。"},
+    {id:"w7-8-async",date:"2026-10-19",end:"2026-11-01",type:"async",title:"彈性避險 & 遠端非同步開發（W7–8）",time:"",desc:"遠端維持進度更新，週末不強制實體聚會，準備 Sprint 3。"},
+    {id:"w9-sprint",date:"2026-11-02",type:"sprint",title:"Tech/Biz Sprint 3",time:"19:00",desc:"進入產業對接前的實作衝刺。"},
+    {id:"w9-reverse",date:"2026-11-07",type:"closed",title:"跨校企業工作坊 / 企業參訪（Reverse Pitch）",time:"",desc:"NTPUFC × 外校社群 聯合舉辦，企業逆向出題。"},
+    {id:"w10-poc",date:"2026-11-11",type:"poc",title:"PoC 實戰小組（Sprint 3）",time:"21:00",desc:"線上｜專案 MVP 雛形開發與 UI/UX 調整。"},
+    {id:"w11-sprint",date:"2026-11-16",type:"sprint",title:"Tech/Biz Sprint 4",time:"19:00",desc:"打磨技術深度與 pitch 敘事。"},
+    {id:"w12-poc",date:"2026-11-25",type:"poc",title:"PoC 實戰小組（Sprint 4）",time:"21:00",desc:"線上｜整合功能、準備內部 Pitch。"},
+    {id:"w12-hack",date:"2026-11-27",end:"2026-11-28",type:"closed",title:"企業逆向出題黑客松",time:"",desc:"針對企業痛點進行內部 Pitch 演練（兩日）。"},
+    {id:"w13-sprint",date:"2026-11-30",type:"sprint",title:"Tech/Biz Sprint 5",time:"19:00",desc:"Demo Day 前最後一次衝刺營。"},
+    {id:"w14-poc",date:"2026-12-09",type:"poc",title:"PoC 實戰小組（Sprint 5）",time:"21:00",desc:"線上｜MVP 最終迭代 & 白皮書起草，成果數據化、文件化。"},
+    {id:"w14-demo",date:"2026-12-12",type:"demoday",title:"Demo Day & 跨校資本對接會",time:"14:00",desc:"邀請 VC、大廠主管來檢視期末 MVP。"},
+    {id:"w15-retro",date:"2026-12-14",end:"2026-12-18",type:"async",title:"Retro & 白皮書定稿（緩衝週）",time:"",desc:"復盤本學期、白皮書與成果數據定稿。"},
+    {id:"w16-kt",date:"2026-12-21",type:"onboarding",title:"學期收尾 & 幹部交接 KT",time:"",desc:"知識移轉、下學期方向與 pipeline 交接。"}
+  ];
+
+  var events=[];
+  var onlineSnapshot=null;   // schedule.json 內容（已發布的線上版本）
+  var hasLocal=false;        // 這台裝置有未發布的修改
+  var view="month";
+  var cur={y:2026,m:8};
+  var MIN={y:2026,m:7}, MAX={y:2027,m:1};
+
+  function rid(){return "e"+Date.now().toString(36)+Math.floor(Math.random()*1e5).toString(36);}
+  function normList(a){
+    if(!Array.isArray(a)) return null;
+    return a.filter(function(e){return e&&e.date&&e.title;}).map(function(e,i){
+      var o={id:e.id||("i"+i+rid()),date:String(e.date),type:TYPES[e.type]?e.type:"async",
+             title:String(e.title),time:e.time?String(e.time):"",desc:e.desc?String(e.desc):""};
+      if(e.end&&String(e.end)>o.date) o.end=String(e.end);
+      return o;
+    });
+  }
+  function loadLocal(){
+    try{var raw=localStorage.getItem(STORE);if(raw){var a=JSON.parse(raw);if(Array.isArray(a))return a;}}catch(e){}
+    return null;
+  }
+  function save(){
+    try{localStorage.setItem(STORE,JSON.stringify(events));}catch(e){}
+    hasLocal=true; updateSync();
+  }
+  function clearLocal(){ try{localStorage.removeItem(STORE);}catch(e){} hasLocal=false; }
+
+  function baseline(){
+    return onlineSnapshot ? JSON.parse(JSON.stringify(onlineSnapshot)) : JSON.parse(JSON.stringify(DEFAULTS));
+  }
+  function boot(){
+    var local=loadLocal();
+    hasLocal=!!local;
+    fetch(DATA_URL,{cache:"no-store"})
+      .then(function(r){return r.ok?r.json():null;})
+      .catch(function(){return null;})
+      .then(function(j){
+        onlineSnapshot=normList(j);
+        events = local ? (normList(local)||baseline()) : baseline();
+        render(); updateSync();
+      });
+  }
+  function updateSync(){
+    var b=$("#syncBadge"); if(!b) return;
+    if(hasLocal){
+      b.className="syncbadge dirty";
+      b.textContent="● 你有尚未發布的修改";
+    }else{
+      b.className="syncbadge ok";
+      b.textContent = onlineSnapshot ? "● 顯示線上版本（大家看到的一致）" : "● 內建預設行程";
+    }
+  }
+  function download(name,text){
+    try{
+      var blob=new Blob([text],{type:"application/json;charset=utf-8"});
+      var url=URL.createObjectURL(blob);
+      var a=document.createElement("a");
+      a.href=url; a.download=name;
+      document.body.appendChild(a); a.click();
+      setTimeout(function(){URL.revokeObjectURL(url);a.remove();},120);
+    }catch(e){ alert("下載失敗，請改用「複製」按鈕。"); }
+  }
+
+  var $=function(s){return document.querySelector(s);};
+  var view$=$("#view");
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+
+  (function initTheme(){
+    var t;try{t=localStorage.getItem(THEME);}catch(e){}
+    if(t==="dark"||t==="light") document.documentElement.setAttribute("data-theme",t);
+  })();
+  $("#themeBtn").addEventListener("click",function(){
+    var root=document.documentElement, c=root.getAttribute("data-theme");
+    var isDark=c?c==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+    var next=isDark?"light":"dark";
+    root.setAttribute("data-theme",next);
+    try{localStorage.setItem(THEME,next);}catch(e){}
+  });
+
+  function renderStat(){
+    var today=new Date();today.setHours(12,0,0,0);
+    var w=sprintWeek(keyOf(today));
+    var el=$("#statWeek"), sub=$("#statSub");
+    if(today<TERM_START){
+      el.textContent="D-"+Math.ceil((TERM_START-today)/DAY); sub.textContent="距 9/7 開學";
+    }else if(w){
+      var r=weekRange(w);
+      el.textContent="W"+w+" / 16"; sub.textContent=fmtMD(r[0])+"–"+fmtMD(r[1]);
+    }else{ el.textContent="學期結束"; sub.textContent="see you next cohort"; }
+  }
+
+  function eventsOn(k){
+    return events.filter(function(e){return k>=e.date && k<=endOf(e);})
+      .sort(function(a,b){
+        var am=daySpan(a)>1?0:1, bm=daySpan(b)>1?0:1;
+        if(am!==bm) return am-bm;
+        return a.date<b.date?-1:(a.date>b.date?1:0);
+      });
+  }
+
+  function chipHTML(e,k,c){
+    var t=TYPES[e.type]||TYPES.async;
+    var multi=daySpan(e)>1;
+    var seg="single";
+    if(multi) seg = k===e.date ? "start" : (k===endOf(e) ? "end" : "mid");
+    var showText = !multi || seg==="start" || c===0;
+    var timeHTML = e.time && (!multi||seg==="start") ? '<time>'+esc(e.time)+'</time>' : '';
+    var body = showText
+      ? '<span>'+(multi&&seg!=="start"?'↳ ':'')+esc(e.title)+'</span>'
+      : '<span class="cont">·····</span>';
+    var tip = esc(e.title + (multi?(" ("+fmtMD(parseKey(e.date))+"–"+fmtMD(parseKey(endOf(e)))+")"):"") + (e.desc?" — "+e.desc:""));
+    return '<div class="chip seg-'+seg+'" draggable="true" data-id="'+e.id+'" style="--c:var('+t.v+')" title="'+tip+'">'+timeHTML+body+'</div>';
+  }
+
+  function renderMonth(){
+    $("#monthNav").style.display="";
+    var y=cur.y,m=cur.m;
+    $("#monthLabel").textContent=y+" · "+MD[m];
+    $("#prevM").disabled=(y===MIN.y&&m===MIN.m);
+    $("#nextM").disabled=(y===MAX.y&&m===MAX.m);
+
+    var first=new Date(y,m,1,12);
+    var offset=(first.getDay()+6)%7;
+    var gridStart=addDays(first,-offset);
+    var todayKey=keyOf(new Date());
+
+    var html='<div class="scroll-x"><div class="cal">';
+    html+='<div class="cal-head"><div class="wk">週</div><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div class="sat">六</div><div class="sun">日</div></div>';
+    for(var r=0;r<6;r++){
+      var rowStart=addDays(gridStart,r*7);
+      var wk=sprintWeek(keyOf(rowStart));
+      html+='<div class="cal-row"><div class="wknum'+(wk?"":" off")+'"><b>'+(wk?"W"+wk:"·")+'</b></div>';
+      for(var c=0;c<7;c++){
+        var dt=addDays(gridStart,r*7+c), k=keyOf(dt);
+        var cls="cell";
+        if(c>=5) cls+=" wknd";
+        if(dt.getMonth()!==m) cls+=" out";
+        if(k===todayKey) cls+=" today";
+        html+='<div class="'+cls+'" data-date="'+k+'"><span class="daynum">'+dt.getDate()+'</span><span class="addhint">＋</span>';
+        eventsOn(k).forEach(function(e){ html+=chipHTML(e,k,c); });
+        html+='</div>';
+      }
+      html+='</div>';
+    }
+    html+='</div></div>';
+    view$.innerHTML=html;
+    wireGrid();
+  }
+
+  function wireGrid(){
+    view$.querySelectorAll(".cell").forEach(function(cell){
+      cell.addEventListener("click",function(ev){
+        if(ev.target.closest(".chip")) return;
+        openEditor({date:cell.dataset.date});
+      });
+      cell.addEventListener("dragover",function(ev){ev.preventDefault();cell.classList.add("drop");});
+      cell.addEventListener("dragleave",function(){cell.classList.remove("drop");});
+      cell.addEventListener("drop",function(ev){
+        ev.preventDefault();cell.classList.remove("drop");
+        var id=ev.dataTransfer.getData("text/plain");
+        var e=events.find(function(x){return x.id===id;});
+        if(!e) return;
+        var delta=Math.round((parseKey(cell.dataset.date)-parseKey(e.date))/DAY);
+        if(delta){
+          e.date=keyOf(addDays(parseKey(e.date),delta));
+          if(e.end) e.end=keyOf(addDays(parseKey(e.end),delta));
+          save(); render();
+        }
+      });
+    });
+    view$.querySelectorAll(".chip").forEach(function(chip){
+      chip.addEventListener("click",function(ev){
+        ev.stopPropagation();
+        var e=events.find(function(x){return x.id===chip.dataset.id;});
+        if(e) openEditor(e);
+      });
+      chip.addEventListener("dragstart",function(ev){
+        ev.dataTransfer.setData("text/plain",chip.dataset.id);
+        ev.dataTransfer.effectAllowed="move";
+        chip.classList.add("dragging");
+      });
+      chip.addEventListener("dragend",function(){chip.classList.remove("dragging");});
+    });
+  }
+
+  function renderWeeks(){
+    $("#monthNav").style.display="none";
+    var todayKey=keyOf(new Date());
+    var curW=sprintWeek(todayKey);
+    var html='<div class="weeks">';
+    for(var w=1;w<=16;w++){
+      var r=weekRange(w), a=keyOf(r[0]), b=keyOf(r[1]);
+      var evs=events.filter(function(e){return e.date<=b && endOf(e)>=a;})
+                    .sort(function(x,y){return x.date<y.date?-1:(x.date>y.date?1:0);});
+      html+='<div class="wcard'+(curW&&w<curW?" dim":"")+'">';
+      html+='<div class="wcard-h"><b>Week '+w+'</b><span class="rng">'+fmtMD(r[0])+' – '+fmtMD(r[1])+'</span>'
+           +(curW===w?'<span class="now">本週</span>':'')+'</div><ul>';
+      if(!evs.length) html+='<li class="empty" style="background:none;border:0;cursor:default">尚無安排</li>';
+      evs.forEach(function(e){
+        var t=TYPES[e.type]||TYPES.async;
+        var s=parseKey(e.date), multi=daySpan(e)>1;
+        var when = multi
+          ? fmtMD(s)+'（'+WD[s.getDay()]+'）– '+fmtMD(parseKey(endOf(e)))+'（'+WD[parseKey(endOf(e)).getDay()]+'）'
+          : fmtMD(s)+'（'+WD[s.getDay()]+'）'+(e.time?' '+esc(e.time):'');
+        html+='<li data-id="'+e.id+'" style="--c:var('+t.v+')">'
+          +'<div class="lt"><b>'+esc(e.title)+(multi?'<span class="multi">'+daySpan(e)+' 天</span>':'')+'</b><em>'+when+'</em></div>'
+          +'<span class="tag">'+esc(t.label)+'</span>'
+          +(e.desc?'<p>'+esc(e.desc)+'</p>':'')
+          +'</li>';
+      });
+      html+='</ul><button class="wcard-add" data-w="'+w+'">＋ 這週加活動</button></div>';
+    }
+    html+='</div>';
+    view$.innerHTML=html;
+    view$.querySelectorAll(".wcard li[data-id]").forEach(function(li){
+      li.addEventListener("click",function(){
+        var e=events.find(function(x){return x.id===li.dataset.id;});
+        if(e) openEditor(e);
+      });
+    });
+    view$.querySelectorAll(".wcard-add").forEach(function(btn){
+      btn.addEventListener("click",function(){
+        openEditor({date:keyOf(weekRange(+btn.dataset.w)[0])});
+      });
+    });
+  }
+
+  function renderLegend(){
+    var counts={};
+    events.forEach(function(e){counts[e.type]=(counts[e.type]||0)+1;});
+    var html="";
+    Object.keys(TYPES).forEach(function(k){
+      var t=TYPES[k];
+      html+='<div class="row" style="--c:var('+t.v+')"><span class="sw"></span>'
+        +'<span><b>'+esc(t.label)+'</b><small>'+esc(t.zh)+'</small></span>'
+        +'<span class="n">'+(counts[k]||0)+'</span></div>';
+    });
+    $("#legend").innerHTML=html;
+  }
+
+  function render(){
+    if(view==="month") renderMonth(); else renderWeeks();
+    renderStat(); renderLegend(); updateSync();
+  }
+
+  /* ---------- editor ---------- */
+  var dlg=$("#editor"), ef=$("#ef"), editingId=null;
+  (function(){
+    var s=$("#fType"),h="";
+    Object.keys(TYPES).forEach(function(k){h+='<option value="'+k+'">'+esc(TYPES[k].label)+'</option>';});
+    s.innerHTML=h;
+  })();
+
+  function openEditor(data){
+    editingId = data.id && events.some(function(e){return e.id===data.id;}) ? data.id : null;
+    $("#edTitle").textContent = editingId ? "編輯活動" : "新增活動";
+    $("#fTitle").value=data.title||"";
+    $("#fDate").value=data.date||keyOf(TERM_START);
+    $("#fEnd").value=(data.end&&data.end>data.date)?data.end:"";
+    $("#fTime").value=data.time||"";
+    $("#fType").value=data.type||"sprint";
+    $("#fDesc").value=data.desc||"";
+    $("#edDel").hidden=!editingId;
+    $("#edDup").hidden=!editingId;
+    if(dlg.showModal) dlg.showModal(); else dlg.setAttribute("open","");
+    setTimeout(function(){$("#fTitle").focus();},30);
+  }
+  function closeEditor(){ if(dlg.close) dlg.close(); else dlg.removeAttribute("open"); }
+
+  function readForm(id){
+    var rec={
+      id:id, date:$("#fDate").value, type:$("#fType").value,
+      title:$("#fTitle").value.trim(), time:$("#fTime").value.trim(), desc:$("#fDesc").value.trim()
+    };
+    var end=$("#fEnd").value;
+    if(end){
+      if(end<rec.date){ var tmp=rec.date; rec.date=end; end=tmp; }
+      if(end>rec.date) rec.end=end;
+    }
+    return rec;
+  }
+  function upsert(rec){
+    var i=events.findIndex(function(e){return e.id===rec.id;});
+    if(i>=0) events[i]=rec; else events.push(rec);
+  }
+  function newId(){return "e"+Date.now().toString(36)+Math.floor(Math.random()*1e3).toString(36);}
+
+  ef.addEventListener("submit",function(ev){
+    ev.preventDefault();
+    var rec=readForm(editingId||newId());
+    if(!rec.title||!rec.date) return;
+    upsert(rec); save(); closeEditor(); render();
+  });
+  $("#edDup").addEventListener("click",function(){
+    var base=readForm(editingId||newId());
+    if(base.title) upsert(base);
+    var copy=JSON.parse(JSON.stringify(base));
+    copy.id=newId();
+    copy.title=base.title+"（複本）";
+    events.push(copy);
+    save(); render();
+    openEditor(copy);
+  });
+  $("#edDel").addEventListener("click",function(){
+    if(!editingId) return;
+    events=events.filter(function(e){return e.id!==editingId;});
+    save(); closeEditor(); render();
+  });
+  $("#edCancel").addEventListener("click",closeEditor);
+  $("#edX").addEventListener("click",closeEditor);
+
+  /* ---------- publish dialog ---------- */
+  var pubDlg=$("#pubDlg");
+  function pubJSON(){
+    return JSON.stringify(events.map(function(e){
+      var o={id:e.id,date:e.date,type:e.type,title:e.title,time:e.time||"",desc:e.desc||""};
+      if(e.end) o.end=e.end;
+      return o;
+    }),null,2);
+  }
+  $("#pubBtn").addEventListener("click",function(){
+    $("#pubText").value=pubJSON();
+    if(pubDlg.showModal) pubDlg.showModal(); else pubDlg.setAttribute("open","");
+  });
+  $("#pubDl").addEventListener("click",function(){ download("schedule.json",$("#pubText").value); });
+  $("#pubCopy").addEventListener("click",function(){
+    var ta=$("#pubText");ta.select();
+    try{navigator.clipboard.writeText(ta.value);}catch(e){try{document.execCommand("copy");}catch(_){}}
+    var b=this;b.textContent="已複製 ✓";setTimeout(function(){b.textContent="複製";},1500);
+  });
+  $("#pubApply").addEventListener("click",function(){
+    var a; try{a=JSON.parse($("#pubText").value);}catch(e){ alert("JSON 格式不正確。"); return; }
+    var list=normList(a);
+    if(!list){ alert("內容不是有效的行程清單。"); return; }
+    events=list; save(); render(); pubDlg.close();
+  });
+  function closePub(){ if(pubDlg.close) pubDlg.close(); else pubDlg.removeAttribute("open"); }
+  $("#pubCancel").addEventListener("click",closePub);
+  $("#pubX").addEventListener("click",closePub);
+
+  $("#revertBtn").addEventListener("click",function(){
+    if(!hasLocal){ alert("目前已經是線上版本了。"); return; }
+    if(confirm("捨棄這台裝置上的修改，回到線上發布的版本？")){
+      clearLocal();
+      events=baseline();
+      render();
+    }
+  });
+
+  /* ---------- toolbar ---------- */
+  function setView(v){
+    view=v;
+    $("#vMonth").setAttribute("aria-pressed",v==="month");
+    $("#vWeeks").setAttribute("aria-pressed",v==="weeks");
+    render();
+  }
+  $("#vMonth").addEventListener("click",function(){setView("month");});
+  $("#vWeeks").addEventListener("click",function(){setView("weeks");});
+  $("#prevM").addEventListener("click",function(){ if(cur.m===0){cur.y--;cur.m=11;}else cur.m--; render(); });
+  $("#nextM").addEventListener("click",function(){ if(cur.m===11){cur.y++;cur.m=0;}else cur.m++; render(); });
+  $("#todayBtn").addEventListener("click",function(){
+    var t=new Date(); cur={y:t.getFullYear(),m:t.getMonth()};
+    if(cur.y<MIN.y||(cur.y===MIN.y&&cur.m<MIN.m)) cur={y:MIN.y,m:MIN.m};
+    if(cur.y>MAX.y||(cur.y===MAX.y&&cur.m>MAX.m)) cur={y:MAX.y,m:MAX.m};
+    setView("month");
+  });
+  $("#addBtn").addEventListener("click",function(){
+    var tk=keyOf(new Date());
+    openEditor({date: tk<keyOf(TERM_START)?keyOf(TERM_START):tk});
+  });
+  $("#printBtn").addEventListener("click",function(){window.print();});
+  $("#resetBtn").addEventListener("click",function(){
+    if(confirm("還原成內建的初始 16 週行程？（不影響已發布的線上版本，只改這台裝置）")){
+      events=JSON.parse(JSON.stringify(DEFAULTS)); save(); render();
+    }
+  });
+
+  boot();
+})();
+</script>
